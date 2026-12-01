@@ -1,4 +1,7 @@
 #include <iostream>
+#include <cstdlib>
+#include <ctime>
+
 using namespace std;
 
 int main()
@@ -102,30 +105,101 @@ int main()
 
     int tab;
     const int tab_size = 10;
-    int tab[10] = {0,0,0,0,0,0,0,0,0,0}
+    int tab[tab_size] = {0}
 
     int* p;
     p = tab[0];
-    p = 9;
-
-    for (int i = 1; i < 9; i++) {
+    *p = 9;
+     
+   for (int i = 0; i < tab_size; i++) {
+        *p = 9;
         p++;
-        p = 9;
-
     }
 
-    cout << tab[] << endl;
+    for (int i = 0; i < tab_size; i++) {
+        cout << tab[i] << " ";
+    }
+    cout << endl;
 
+    return 0;
     */
-
 
 
     /*zad.3
 
-    int a;
-    cout << "Podaj rozmiar "
+    int r;
+    cout << "Podaj rozmiar tablicy: " << endl;
+    cin >> r;
 
-    ...
+    if (r == 0) {
+        cout << "Rozmiar tablicy musi byc wiekszy od zera!!!" << endl;
+        return 1;
+    }
+
+    float* tablica = new float[r];
+    for (int i = 0; i < r; i++) {
+        tablica[i] = i;
+    }
+
+    float* wsk = &tablica[r - 1];
+   
+    while (1) {
+        cout << *wsk << " ";
+
+        if (*wsk == 0) {
+            break;
+        }
+
+        wsk--;
+    }
+
+    cout << endl;
+    delete[] tablica;
+
+    return 0;
+
     */
+
+
+/*zad.4.
+
+srand(time(NULL));
+
+int r;
+cout << "Podaj rozmiar tablicy: ";
+cin >> r;
+
+if (r <= 0) {
+    cout << "Rozmiar musi byc wiekszy od zera" << endl;
+    return 1;
+}
+
+int* tablica = new int[r];
+
+int suma = 0;
+cout << "Wylosowane elementy tablicy: ";
+for (int i = 0; i < r; i++) {
+    tablica[i] = rand() % 100 + 1;
+    cout << tablica[i] << " ";
+    suma += tablica[i];
+}
+cout << endl;
+
+double srednia = (double)suma / r;
+cout << "Srednia arytmetyczna: " << srednia << endl;
+
+delete[] tablica;
+
+return 0;
+
+*/
+
+/*zad.5.
+
+...
+
+
+
+
 
 }
